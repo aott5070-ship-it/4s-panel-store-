@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080c09">
+  <title>4S Store Admin</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+  <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">4S</span><span><b>STORE ADMIN</b><small>MANAGE YOUR CATALOG</small></span></a><a class="button button-small button-ghost" href="index.html">স্টোর দেখুন ↗</a></div></header>
+  <main class="container admin-main">
+    <div class="admin-title"><div><div class="eyebrow"><i></i> CONTROL CENTER</div><h1>স্টোর <em>ড্যাশবোর্ড</em></h1><p>প্যাকেজ, মূল্য, মেয়াদ, স্টক ও স্টোর সেটিংস পরিচালনা করুন।</p></div><span class="admin-local-tag">LOCAL DEMO MODE</span></div>
+    <div class="notice"><b>গুরুত্বপূর্ণ:</b> এই সংস্করণে ডেটা শুধু এই ব্রাউজারের LocalStorage-এ থাকে। GitHub Pages-এ প্রকাশিত হলে এটি নিরাপদ লগইন বা বহু-ডিভাইস সিঙ্ক দেয় না। বাস্তব গ্রাহকের অর্ডার/পেমেন্ট বা গোপন তথ্য রাখবেন না।</div>
+    <section class="dashboard-stats"><div class="stat-card"><span>মোট প্যাকেজ</span><b id="statProducts">0</b><small>ক্যাটালগে তালিকাভুক্ত</small></div><div class="stat-card"><span>মোট স্টক</span><b id="statStock">0</b><small>সব প্যাকেজ মিলিয়ে</small></div><div class="stat-card"><span>স্টক শেষ</span><b id="statOut">0</b><small>স্টক ০ এমন প্যাকেজ</small></div></section>
+    <div class="admin-layout">
+      <section class="admin-panel">
+        <div class="panel-heading"><div><span class="eyebrow"><i></i> PRODUCT MANAGER</span><h2 id="formTitle">নতুন প্যাকেজ যোগ করুন</h2></div><span class="panel-symbol">＋</span></div>
+        <form id="productForm">
+          <input type="hidden" id="editId">
+          <label>প্যাকেজের নাম<input id="name" maxlength="60" placeholder="যেমন: Premium Coaching" required></label>
+          <div class="form-row"><label>মূল্য (৳)<input id="price" type="number" min="0" step="1" placeholder="500" required></label><label>স্টক<input id="stock" type="number" min="0" step="1" placeholder="20" required></label></div>
+          <div class="form-row"><label>মেয়াদের সংখ্যা<input id="durationValue" type="number" min="1" step="1" value="7" required></label><label>মেয়াদের একক<select id="durationUnit"><option value="ঘণ্টা">ঘণ্টা</option><option value="দিন" selected>দিন</option><option value="মাস">মাস</option><option value="বছর">বছর</option><option value="এককালীন">এককালীন</option></select></label></div>
+          <label>সংক্ষিপ্ত বিবরণ<textarea id="description" rows="3" maxlength="180" placeholder="প্যাকেজ সম্পর্কে সংক্ষিপ্ত তথ্য লিখুন"></textarea></label>
+          <label>ক্যাটাগরি<input id="category" maxlength="35" placeholder="যেমন: Digital Service"></label>
+          <label class="check-label"><input id="featured" type="checkbox"> Featured প্যাকেজ হিসেবে দেখান</label>
+          <div class="form-actions"><button class="button" type="submit" id="saveButton">প্যাকেজ সংরক্ষণ করুন</button><button class="button button-ghost hidden" type="button" id="cancelEdit">বাতিল</button></div>
+        </form>
+      </section>
+      <section class="admin-panel">
+        <div class="panel-heading"><div><span class="eyebrow"><i></i> STORE INVENTORY</span><h2>প্যাকেজ তালিকা</h2></div><span class="panel-symbol">▤</span></div>
+        <div class="admin-product-list" id="adminProductList"></div>
+        <div class="empty-admin hidden" id="adminEmpty">এখনো কোনো প্যাকেজ নেই। বাম পাশের ফর্ম থেকে যোগ করুন।</div>
+      </section>
+    </div>
+    <section class="admin-panel settings-panel"><div class="panel-heading"><div><span class="eyebrow"><i></i> STORE CONFIGURATION</span><h2>স্টোর সেটিংস</h2></div><span class="panel-symbol">⚙</span></div>
+      <form id="settingsForm"><div class="form-row"><label>স্টোরের নাম<input id="storeName" maxlength="45" required></label><label>Telegram username/link<input id="telegram" placeholder="https://t.me/yourusername" required></label></div><button class="button" type="submit">সেটিংস সংরক্ষণ করুন</button></form>
+    </section>
+    <section class="admin-panel backup-panel"><div class="panel-heading"><div><span class="eyebrow"><i></i> DATA TOOLS</span><h2>ব্যাকআপ ও রিসেট</h2></div><span class="panel-symbol">⇩</span></div><p class="muted">ব্যাকআপ JSON ফাইল ডাউনলোড করে রাখুন। অন্য ব্রাউজারে ডেটা নিতে Import ব্যবহার করুন।</p><div class="backup-actions"><button class="button button-ghost" id="exportBtn" type="button">↓ Export Backup</button><label class="button button-ghost file-button">↑ Import Backup<input type="file" id="importFile" accept="application/json"></label><button class="button button-danger" id="resetBtn" type="button">ডেমো ডেটা রিসেট</button></div></section>
+    <p class="admin-footnote">4S PANEL STORE · ADMIN DEMO · Client-side storage only</p>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
